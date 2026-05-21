@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --blood-red: #8a0303;
+  --parchment: #d4c4a8;
+  --stone: #1f1f1f;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--parchment);
+  font-family: var(--font-sans), sans-serif;
+  overflow: hidden; /* Prevent scrolling for the full-screen split layout */
+}
+
+/* Custom scrollbar for a darker feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--stone);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--blood-red);
+}
+
+@keyframes hackGlitch {
+  0% { filter: invert(0) hue-rotate(0deg) contrast(1); transform: translate(0); }
+  10% { filter: invert(1) hue-rotate(90deg) contrast(2); transform: translate(2px, -2px); }
+  20% { filter: invert(0) hue-rotate(180deg) contrast(1.5); transform: translate(-2px, 2px); }
+  30% { filter: invert(0) hue-rotate(270deg) contrast(3); transform: translate(1px, -1px); }
+  40% { filter: invert(1) hue-rotate(360deg) contrast(1); transform: translate(0); }
+  50% { filter: invert(0) hue-rotate(45deg) contrast(2); transform: translate(-3px, 1px); }
+  60% { filter: invert(1) hue-rotate(135deg) contrast(1.5); transform: translate(3px, -1px); }
+  70% { filter: invert(0) hue-rotate(225deg) contrast(3); transform: translate(-1px, 2px); }
+  80% { filter: invert(1) hue-rotate(315deg) contrast(1); transform: translate(1px, -2px); }
+  90% { filter: invert(0) hue-rotate(90deg) contrast(2); transform: translate(-2px, -2px); }
+  100% { filter: invert(1) hue-rotate(0deg) contrast(1); transform: translate(0); }
+}
+.hacked-screen {
+  animation: hackGlitch 0.15s infinite;
+  pointer-events: none;
+}
